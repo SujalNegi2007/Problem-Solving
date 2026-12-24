@@ -51,7 +51,7 @@ class Solution:
             a += 1
         return maximum"""
         # Try - 3 (Half Sucess)
-        maximum = 0
+        """maximum = 0
         for a in range(len(nums)):
             conc_ones = 0
             convert = k
@@ -74,4 +74,17 @@ class Solution:
                         conc_ones = 0
             if maximum < conc_ones:
                 maximum = conc_ones
+        return maximum"""
+        # Try - 4
+        a = 0
+        zeroes = 0
+        maximum = 0
+        for b in range(len(nums)):
+            if nums[b] == 0:
+                zeroes += 1
+            while zeroes > k:
+                if nums[a] == 0:
+                    zeroes -= 1
+                a += 1
+            maximum = max(maximum, b-a+1)
         return maximum
